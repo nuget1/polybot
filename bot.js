@@ -6,7 +6,7 @@ const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 const WHALE_THRESHOLD = 2000;
 const SHARK_THRESHOLD = 500;
-const MIN_CONFLUENCE_SCORE = 60;
+const MIN_CONFLUENCE_SCORE = 45;
 const POLL_INTERVAL_MS = 30 * 1000;
 const GAMMA_API = "https://gamma-api.polymarket.com";
 const DATA_API = "https://data-api.polymarket.com"; // correct public trades API
