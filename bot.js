@@ -754,7 +754,7 @@ async function initClobClient() {
       chain: Chain.POLYGON,
       signer: walletClient,
       creds,
-      signatureType: 1,
+      signatureType: 2,
       funderAddress: POLY_FUNDER,
     });
     
@@ -781,7 +781,7 @@ async function fetchCashBalance() {
   // Try multiple parameter naming conventions
   const attempts = [
     { asset_type: "COLLATERAL" },
-    { asset_type: "COLLATERAL", signature_type: 1, funder: POLY_FUNDER },
+    { asset_type: "COLLATERAL", signature_type: 2, funder: POLY_FUNDER },
     { assetType: "COLLATERAL" },
   ];
   
