@@ -745,7 +745,9 @@ async function initClobClient() {
 
     const account = privateKeyToAccount(pk);
 
-    console.log(`[CLOB] EOA derived: ${account.address}`);
+    console.log(`[CLOB] Signer EOA: ${account.address}`);
+    console.log(`[CLOB] Funder/Proxy: ${POLY_FUNDER}`);
+    console.log(`[CLOB] Signature type: 2`);
 
     const POLYGON_RPC =
       process.env.POLYGON_RPC_URL || "https://polygon-rpc.com";
