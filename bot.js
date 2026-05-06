@@ -754,7 +754,7 @@ async function initClobClient() {
       chain: Chain.POLYGON,
       signer: walletClient,
       creds,
-      signatureType: 1,
+      signatureType: parseInt(process.env.POLYMARKET_SIGNATURE_TYPE || "2"),
       funderAddress: POLY_FUNDER,
     });
     
