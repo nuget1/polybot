@@ -1,16 +1,19 @@
 {
-  "name": "polysignal-bot",
-  "version": "3.1.0",
-  "description": "Polymarket real-time confluence Telegram bot",
-  "main": "bot.js",
+  "name": "polysignal",
+  "version": "1.0.0",
+  "description": "Watches Polymarket for unusually large trades, scores them, and sends Telegram alerts.",
+  "private": true,
+  "main": "src/index.js",
   "scripts": {
-    "start": "node bot.js"
+    "start": "node src/index.js",
+    "dev": "node --env-file=.env src/index.js",
+    "dry-run": "node src/index.js --dry-run",
+    "test": "node --test"
   },
   "dependencies": {
-    "node-telegram-bot-api": "^0.66.0",
-    "axios": "^1.6.0"
+    "node-telegram-bot-api": "^1.2.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22"
   }
 }
