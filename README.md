@@ -2,8 +2,9 @@
 
 A Telegram bot that watches a betting market for unusually large bets and alerts you when several warning signs line up at once.
 
-![Example alert](docs/screenshots/alert-1.png)
-![Example alert with a repeat signal](docs/screenshots/alert-2.png)
+<img src="docs/screenshots/pending_markets.png" alt="The bot's command list and a list of alerts waiting for their markets to resolve" width="480">
+
+<sub>Screenshots in this README come from the earlier version of the bot that ran in May–June 2026. Message wording has changed since.</sub>
 
 ## What it does
 
@@ -138,7 +139,28 @@ Keep the service at one replica. Telegram allows only one process to receive a b
 
 ## Results
 
-- **No verified win rate.** The bot previously ran on Railway. Its alert log lived on a Railway volume that no longer exists, so this repository doesn't publish a win rate or P&L. Any figures visible in the screenshots come from the bot's own tracker over a small number of resolved markets; they are not evidence of an edge.
+The earlier version ran on Railway from at least May to mid-June 2026. The figures below come from its own `/pnl` report, captured in the screenshots. The raw alert log no longer exists, so they can't be re-checked. That version also had a bug, fixed in this rewrite, that treated some "No" buys as "Yes", so the figures describe the old scoring rather than the current code.
+
+| Group | Resolved alerts | Win rate | Simulated P&L |
+|---|---|---|---|
+| All alerts | 174 (103 W / 71 L) | 59% | −$948.65 on $17,850 (−5.3%) |
+| First signals | 129 (75 W / 54 L) | 58% | −$703.56 (−5.5%) |
+| Repeat signals | 45 (28 W / 17 L), small sample | 62% | −$245.08 (−5.0%) |
+| Alerts with opposing signals | 24 (11 W / 13 L), small sample | 46% | −$25.35 (−1.0%) |
+
+**What this shows:** alerts picked the winning outcome more often than not, but the simulated P&L was still negative. Many alerts bought favourites at high prices, where a win pays little and a loss costs the whole stake. On 12 June the same report showed 143 resolved alerts, a 61% win rate and −0.8%. A few days later it showed −5.3%, so the result was not stable. 59 early alerts were saved without an entry price and are left out of the P&L. Fees and slippage are ignored.
+
+<p>
+  <img src="docs/screenshots/results-1.png" alt="Simulated P&L report from mid-June 2026: 103 wins, 71 losses, -5.3% ROI" width="300">
+  <img src="docs/screenshots/results-2.png" alt="Simulated P&L report from 12 June 2026: 87 wins, 56 losses, -0.8% ROI" width="300">
+</p>
+
+<img src="docs/screenshots/start.png" alt="Welcome message and two resolved-market reports" width="420">
+
+<sub>The "80% WR" in this old welcome message was an early figure that the later data didn't support: repeat signals finished at 62% over 45 resolved alerts. The claim has been removed from the bot.</sub>
+
+**Other checks**
+
 - **Code check.** 16 unit tests cover the scoring, repeat detection, simulated P&L and message formatting.
 - **Live dry run.** On 4 December 2026, a dry run against the live APIs found 621 trades of $500 or more across 50 markets on its first scan. Scoring the buys from the previous 10 minutes at the default threshold produced 25 alerts. Later scans picked up only new trades. This was a single snapshot, not a performance measure.
 
